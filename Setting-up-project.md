@@ -49,12 +49,12 @@ Hint if you have tomcat running you can access it quickly with alt+4 or cmd+4 on
 To run the thing you will also need a database. SQL to create the necessary tables is here:
 https://github.com/Ejdems666/CarPort/blob/master/db-create-all.sql
 
-To configure the name of the database and user name and password go to resources/ebean.properties in main or resource/test-ebean.properties in test directory.
+To configure the name of the database and username and password go to resources/ebean.properties in main or resource/test-ebean.properties in the test directory.
 
-To test that everything is working you can either try to create and account in the running Carport app or by running the sampleTest in IDE.
+To test that everything is working you can either try to create an account in the running Carport app or by running the sampleTest in IDE.
 ![](https://github.com/Ejdems666/CarPort/blob/master/wiki-resources/Screen%20Shot%202017-04-13%20at%2020.52.13.png?raw=true)
 
-If you the test fail or the page turns blank after trying to register or login, open console again (alt+f12) and run "mvn clean test" again. You will probably have to do it once, but then it should be all good for future development.
+If the test fail or the page turns blank after trying to register or login, open console again (alt+f12) and run "mvn clean test" again. You will probably have to do it once now, but then it should be all good for future development.
 
  
 
