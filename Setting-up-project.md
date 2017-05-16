@@ -26,37 +26,28 @@ That should open a window where you can add a new artifact, choose web app explo
 
 Now we'll add maven command that the IDE will run every time we'll deploy.
 To do that click on a plus icon in the "before launch" window and choose maven goal.
-Then type "clean test". It's super important to run mvn clean test before building artifact, so make sure the maven goal is shown before the build artifact step, just like it is on the picture (to change order just drag and drop the steps).
-![](https://github.com/Ejdems666/CarPort/blob/master/wiki-resources/Screen%20Shot%202017-04-15%20at%2021.30.42.png?raw=true)
-As you probably figured out this will run the tests every time you restart a server. If the tests don't pass there are several reasons:
-1. there are some tables in your test database, that are not mapped in the code (default database name is cba_carport_test), if this is the case, simply delete everything in the test database.
-2. There is a logical error in tests, so they don't pass for real
-3. something's broken, maybe you did something wrong on the way here, or you didn't finnish this setup page, there are still some steps after this viz. below
+Then type "package -DskipTests". It's super important to run this before building artifact, so make sure the maven goal is shown before the build artifact step, just like it is on the picture (to change order just drag and drop the steps).
+![](https://github.com/Ejdems666/CarPort/blob/master/wiki-resources/Screen%20Shot%202017-05-16%20at%2020.02.00.png)
 
-
-
-
-Last think we'll need is a Ebean plugin, you can download it by going to settings->plugins->browse repositories
+Optionally we can add an Ebean plugin (not necessary though), you can download it by going to settings->plugins->browse repositories
 and searching for Ebean:
 ![](https://github.com/Ejdems666/CarPort/blob/master/wiki-resources/Screen%20Shot%202017-04-13%20at%2020.43.58.png?raw=true)
 
 Then you'll have to restart after that don't forget to enable the plugin in build tab:
 ![](https://github.com/Ejdems666/CarPort/blob/master/wiki-resources/Screen%20Shot%202017-04-13%20at%2020.02.31.png?raw=true)
 
-Then you should be good to go.
+
+You should be good to go now.
 to run the whole thing simply press alt+shift+f10 and choose your tomcat configuration.
 
 Hint if you have tomcat running you can access it quickly with alt+4 or cmd+4 on Mac
 
-To run the thing you will also need a database. SQL to create the necessary tables is here:
-https://github.com/Ejdems666/CarPort/blob/master/db-create-all.sql
+To run the thing you will also need a database. We use db migrations that are coming with ebeans so, just run the main method in tests/main/ApplyMigrations.java (first delete all tables from database if there are already some)
 
 To configure the name of the database and username and password go to resources/ebean.properties in main or resource/test-ebean.properties in the test directory.
 
-To test that everything is working you can either try to create an account in the running Carport app or by running the sampleTest in IDE.
+To test that everything is working you can either try to make the app use database, for instance by going to the store page.
 ![](https://github.com/Ejdems666/CarPort/blob/master/wiki-resources/Screen%20Shot%202017-04-13%20at%2020.52.13.png?raw=true)
-
-If the tests fail or the page turns blank after trying to register or login, open console again (alt+f12) and run "mvn clean test" again.
 
  
 
